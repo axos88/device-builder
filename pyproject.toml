@@ -65,10 +65,10 @@ license = "Apache-2.0"
 maintainers = [
   {name = "Open Home Foundation", email = "esphome@openhomefoundation.org"},
 ]
+dynamic = ["version"]
 name = "esphome-device-builder"
 readme = "README.md"
 requires-python = ">=3.12"
-version = "0.0.0" # Set by GH action on release
 
 [project.optional-dependencies]
 esphome = [
@@ -112,6 +112,9 @@ include-package-data = true
 packages = {find = {include = ["esphome_device_builder*"]}}
 platforms = ["any"]
 zip-safe = false
+
+[tool.setuptools_scm]
+version_scheme = "no-guess-dev"
 
 [tool.setuptools.package-data]
 esphome_device_builder = [
@@ -334,4 +337,4 @@ timeout = 10
 
 [build-system]
 build-backend = "setuptools.build_meta"
-requires = ["setuptools>=75.0"]
+requires = ["setuptools>=75.0", "setuptools-scm>=8"]
